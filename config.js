@@ -1,0 +1,2 @@
+const SUPABASE_URL = "https://gzbkqtpfyvkonodfutrp.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd6YmtxdHBmeXZrb25vZGZ1dHJwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyMzMzOTUsImV4cCI6MjExMjgwOTM5NX0.XKWuD7HwKtojSWqbAYj1wUNi5LK1dCfe64B8aIeWYr8";
