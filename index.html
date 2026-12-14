@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6e4e1">
+<title>LusyOktaViana — Kritik & Saran</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;700&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+:root{--ivory:#fbf6f1;--cream:#f3e9df;--blush:#f6e4e1;--rose:#d9a5ad;--mauve:#8c5a6b;--deep:#5e3a49;--ink:#3b2a31;--line:#e4cfd0;--ok:#4f7a63;--r:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font:400 16px/1.65 Manrope,sans-serif;overflow-x:hidden;background-image:radial-gradient(circle at 100% 0,var(--blush),transparent 45%),radial-gradient(circle at 0 60%,#f0dfe3,transparent 40%);background-attachment:fixed}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.1;margin:0 0 .5em;color:var(--deep)}
+h1{font-size:clamp(2.6rem,10vw,4.8rem)}h2{font-size:clamp(1.8rem,6vw,2.6rem)}h3{font-size:1.45rem;font-weight:700}
+.acc{font-family:'Playfair Display',serif;font-style:italic;color:var(--mauve)}
+a{color:var(--mauve)}.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;background:rgba(251,246,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;gap:10px;align-items:center;font:700 1.7rem 'Cormorant Garamond',serif;color:var(--deep);text-decoration:none;letter-spacing:.04em}
+.logo svg{width:30px;height:30px}
+nav{display:flex;gap:6px}nav a{padding:10px 14px;border-radius:99px;text-decoration:none;color:var(--ink);font-weight:500}
+nav a.on,nav a:hover{background:var(--blush);color:var(--deep)}
+#burger{display:none;width:48px;height:48px;border:1px solid var(--line);background:#fff;border-radius:50%;font-size:1.3rem;color:var(--deep)}
+@media(max-width:720px){#burger{display:block}nav{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--ivory);padding:10px 20px 18px;border-bottom:1px solid var(--line)}nav.open{display:flex}nav a{padding:14px}}
+.hero{padding:56px 0 30px;position:relative}
+.hero p{max-width:560px;font-size:1.08rem}
+.flower{position:absolute;right:-30px;top:20px;width:190px;opacity:.5;pointer-events:none;z-index:-1}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{min-height:48px;padding:12px 24px;border-radius:99px;border:1px solid var(--mauve);background:var(--mauve);color:#fff;font:700 .98rem Manrope,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.ghost{background:transparent;color:var(--mauve)}.btn.danger{background:#fff;color:#a23b4c;border-color:#d99}.btn:disabled{opacity:.6}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:34px 0}
+.stat{border:1px solid var(--line);border-radius:var(--r);padding:16px 10px;text-align:center;background:#fff9}
+.stat b{display:block;font:600 2.4rem 'Cormorant Garamond',serif;color:var(--deep);line-height:1}.stat small{color:var(--mauve)}
+section{padding:26px 0}
+.card{background:#fffdfb;border:1px solid var(--line);border-radius:var(--r);padding:20px;margin:0 0 16px;box-shadow:0 6px 24px -14px rgba(94,58,73,.35)}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.code{font:700 1.15rem 'Cormorant Garamond',serif;color:var(--mauve)}.by{color:#7d6670;font-size:.88rem;margin:.2em 0}
+.card p{margin:.4em 0;overflow-wrap:anywhere}.card h3{overflow-wrap:anywhere}
+.badge{padding:3px 12px;border-radius:99px;font-size:.78rem;font-weight:700}
+.b-pending{background:#efe6dc;color:#7a5f46}.b-reviewing{background:#e5e0f3;color:#58468f}.b-responded{background:#f9dde2;color:#9a3d55}.b-resolved{background:#dcefe3;color:#2f6a47}.b-rejected{background:#e9e2e2;color:#6b4a4a}
+.reply{margin-top:14px;padding:14px 16px;background:var(--blush);border-left:3px solid var(--rose);border-radius:0 12px 12px 0}
+.reply .h{font:700 .8rem Manrope;color:var(--deep)}.reply small{color:#7d6670}
+form label,.lbl{display:block;font-weight:700;font-size:.9rem;margin:14px 0 0;color:var(--deep)}
+input,select,textarea{width:100%;font:400 16px Manrope,sans-serif;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);margin-top:6px;min-height:48px}
+input:focus,select:focus,textarea:focus,.btn:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.chk{display:flex!important;align-items:center;gap:10px;font-weight:500!important}.chk input{width:22px;height:22px;min-height:0;margin:0}
+small[data-c]{display:block;text-align:right;color:#8a7480;font-weight:400}.err{color:#a23b4c;font-size:.85rem;margin:4px 0 0}
+.hp{position:absolute;left:-9999px}
+.admin{display:flex;gap:16px;align-items:center}.av{width:84px;height:84px;border-radius:50%;object-fit:cover;background:var(--blush);border:2px solid var(--rose);flex:none}
+footer{margin-top:40px;padding:28px 0 40px;border-top:1px solid var(--line);text-align:center;color:#7d6670;font-size:.9rem}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);max-width:92vw;padding:14px 22px;border-radius:14px;background:var(--deep);color:#fff;z-index:50;display:none;box-shadow:0 10px 30px rgba(0,0,0,.25)}#toast.bad{background:#a23b4c}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 0 12px}.tabs button{flex:none;min-height:44px;padding:8px 18px;border-radius:99px;border:1px solid var(--line);background:#fff;font:600 .9rem Manrope;color:var(--ink)}.tabs button.on{background:var(--mauve);color:#fff}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+details summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:4px;min-height:48px}details summary::-webkit-details-marker{display:none}
+.empty{text-align:center;padding:30px 10px;color:#8a7480}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="fl" viewBox="0 0 100 100"><g fill="none" stroke="#c98a98" stroke-width="1.2"><ellipse cx="50" cy="26" rx="11" ry="22"/><ellipse cx="50" cy="26" rx="11" ry="22" transform="rotate(72 50 50)"/><ellipse cx="50" cy="26" rx="11" ry="22" transform="rotate(144 50 50)"/><ellipse cx="50" cy="26" rx="11" ry="22" transform="rotate(216 50 50)"/><ellipse cx="50" cy="26" rx="11" ry="22" transform="rotate(288 50 50)"/><circle cx="50" cy="50" r="5" fill="#e9bcc4"/></g></symbol></svg>
+<header><div class="wrap bar"><a class="logo" href="#/"><svg><use href="#fl"/></svg><span id="sn">LusyOktaViana</span></a>
+<button id="burger" data-a="menu" aria-label="Menu">☰</button>
+<nav id="nav"><a href="#/" data-r="">Beranda</a><a href="#/kritik" data-r="kritik">Kritik</a><a href="#/saran" data-r="saran">Saran</a><a href="#/tentang" data-r="tentang">Tentang</a></nav></div></header>
+<main class="wrap" id="app"><p class="empty">Memuat…</p></main>
+<footer><div class="wrap"><div id="ft"></div><p><a href="#/admin">Masuk Admin</a></p></div></footer>
+<div id="toast"></div>
+<script src="config.js"></script>
+<script>
+const CATS=['Layanan','Tampilan & Desain','Konten','Fitur','Lainnya'];
+const ST={pending:'Menunggu',reviewing:'Ditinjau',responded:'Ditanggapi',resolved:'Selesai',rejected:'Ditolak'};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=d=>new Date(d).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'});
+const code=e=>(e.type==='kritik'?'Kritik':'Saran')+' #'+String(e.no).padStart(3,'0');
+const S={cfg:{},adm:{},feed:[],stats:{kritik:0,saran:0,responded:0},session:null,all:[],tab:'ikhtisar',filter:'',open:null};
+let sb,tt;
+function toast(m,ok=true){const t=$('#toast');t.textContent=m;t.className=ok?'':'bad';t.style.display='block';clearTimeout(tt);tt=setTimeout(()=>t.style.display='none',5000)}
+
+async function loadPublic(){
+  const [c,a,f,s]=await Promise.all([
+    sb.from('site_settings').select('*').eq('id',1).single(),
+    sb.from('admin_profile').select('*').eq('id',1).single(),
+    sb.from('public_feed').select('*').order('created_at',{ascending:false}).limit(100),
+    sb.rpc('public_stats')]);
+  S.cfg=c.data||{};S.adm=a.data||{};S.feed=f.data||[];S.stats=s.data||S.stats;
+  $('#sn').textContent=S.cfg.site_name||'LusyOktaViana';document.title=(S.cfg.site_name||'LusyOktaViana')+' — Kritik & Saran';
+  $('#ft').textContent=S.cfg.footer||'';
+}
+async function loadAdmin(){
+  const {data,error}=await sb.from('submissions').select('*, replies(*)').order('created_at',{ascending:false});
+  if(error)return toast('Gagal memuat data: '+error.message,false);S.all=data||[];
+}
+const card=e=>`<article class="card"><div class="meta"><span class="code">${code(e)}</span><span class="badge b-${e.status}">${ST[e.status]}</span></div>
+<p class="by">${esc(e.name)} · ${esc(e.category)} · ${fmt(e.created_at)}</p><h3>${esc(e.title)}</h3>${e.details?`<p>${esc(e.details)}</p>`:''}
+${e.status==='rejected'&&e.reject_reason?`<div class="reply"><div class="h">Alasan penolakan</div><p>${esc(e.reject_reason)}</p></div>`:''}
+${e.reply_body?`<div class="reply"><div class="h">Tanggapan Admin · ${esc(e.admin_name)}</div><p>${esc(e.reply_body)}</p><small>${fmt(e.reply_at)}${e.reply_updated?' · diperbarui '+fmt(e.reply_updated):''}</small></div>`:''}</article>`;
+const feedList=(l)=>l.length?l.map(card).join(''):'<p class="empty">Belum ada kiriman yang dipublikasikan. Jadilah yang pertama menyampaikan.</p>';
+
+const form=t=>{const k=t==='kritik';return `<form class="card" data-t="${t}" novalidate><h2>${k?'Sampaikan Kritik':'Berikan Saran'}</h2>
+<label>Nama<input name="name" maxlength="60" autocomplete="name"><small data-c="name"></small></label><div class="err" data-e="name"></div>
+<label class="chk"><input type="checkbox" name="anon"> Kirim secara anonim (nama tidak ditampilkan)</label>
+<label>${k?'Hal yang dikritik':'Saran Anda'}<input name="title" maxlength="150"><small data-c="title"></small></label><div class="err" data-e="title"></div>
+<label>Kategori<select name="category">${CATS.map(c=>`<option>${c}</option>`).join('')}</select></label>
+<label>${k?'Penjelasan lebih lanjut':'Penjelasan tambahan'} (opsional)<textarea name="details" rows="5" maxlength="1000"></textarea><small data-c="details"></small></label>
+<label>Kontak (opsional)<input name="contact" maxlength="100" placeholder="Email atau nomor yang dapat dihubungi"></label>
+<input class="hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="btns"><button class="btn" type="submit">${k?'Kirim Kritik':'Kirim Saran'}</button></div></form>`};
+
+function view(){
+  const r=(location.hash.replace('#/','')||'').split('?')[0];
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===r));
+  $('#nav').classList.remove('open');
+  const A=$('#app'),n=S.cfg.site_name||'LusyOktaViana';
+  if(r==='kritik'||r==='saran'){
+    A.innerHTML=`<section>${form(r)}<h2>${r==='kritik'?'Kritik':'Saran'} yang telah masuk</h2>${feedList(S.feed.filter(e=>e.type===r))}</section>`;
+    document.querySelectorAll('form [maxlength]').forEach(i=>cnt(i));
+  }else if(r==='tentang'){
+    A.innerHTML=`<section><h2>Tentang <span class="acc">${esc(n)}</span></h2><div class="card"><p>${esc(S.cfg.description)}</p></div>${admBox()}</section>`;
+  }else if(r==='admin'){S.session?dash():login()}
+  else A.innerHTML=`<div class="hero"><svg class="flower"><use href="#fl"/></svg>
+<h1>${esc(n)}<br><span class="acc">suara Anda, kami dengar.</span></h1><p>${esc(S.cfg.description)}</p>
+<div class="btns"><a class="btn" href="#/kritik">Sampaikan Kritik</a><a class="btn ghost" href="#/saran">Berikan Saran</a></div></div>
+<div class="stats"><div class="stat"><b>${S.stats.kritik}</b><small>Kritik</small></div><div class="stat"><b>${S.stats.saran}</b><small>Saran</small></div><div class="stat"><b>${S.stats.responded}</b><small>Ditanggapi</small></div></div>
+<section><h2>Terbaru</h2>${feedList(S.feed.slice(0,6))}</section><section><h2>Admin</h2>${admBox()}</section>`;
+  window.scrollTo(0,0);
+}
+const admBox=()=>`<div class="card admin">${S.adm.avatar_url?`<img class="av" src="${esc(S.adm.avatar_url)}" alt="Foto admin">`:'<div class="av"></div>'}<div><h3>${esc(S.adm.display_name)}</h3><p class="by">${esc(S.adm.title)} · @${esc(S.adm.username)}</p><p>${esc(S.adm.bio)}</p></div></div>`;
+function cnt(i){const s=i.parentElement.querySelector('small[data-c]');if(s&&i.maxLength>0)s.textContent=i.value.length+'/'+i.maxLength}
+
+function login(){$('#app').innerHTML=`<section><form class="card" id="lf" style="max-width:440px;margin:auto"><h2>Masuk Admin</h2>
+<label>Email<input name="email" type="email" autocomplete="username" required></label>
+<label>Kata sandi<span style="display:flex;gap:8px"><input name="pw" type="password" autocomplete="current-password" required><button type="button" class="btn ghost" data-a="eye" style="margin-top:6px">Lihat</button></span></label>
+<div class="err" id="le"></div><div class="btns"><button class="btn" type="submit">Masuk</button></div></form></section>`}
+
+const sel=(k,v)=>`<option value="${k}" ${k==v?'selected':''}>${ST[k]}</option>`;
+function adminCard(e){const r=(e.replies||[])[0];return `<details class="card" ${S.open===e.id?'open':''}><summary><span class="meta"><span class="code">${code(e)}</span><span class="badge b-${e.status}">${ST[e.status]}</span></span><b>${esc(e.title)}</b><span class="by">${esc(e.name)}${e.anonymous?' (anonim)':''} · ${fmt(e.created_at)}</span></summary>
+<p>${esc(e.details)||'<i>Tanpa penjelasan tambahan.</i>'}</p><p class="by">Kategori: ${esc(e.category)} · Kontak: ${esc(e.contact)||'—'}</p>
+<label>Status<select data-a="status" data-id="${e.id}">${Object.keys(ST).map(k=>sel(k,e.status)).join('')}</select></label>
+${e.status==='rejected'?`<p class="by">Alasan: ${esc(e.reject_reason)}</p>`:''}
+<label>Tanggapan admin<textarea id="r-${e.id}" rows="4" maxlength="2000">${esc(r?.body)}</textarea></label>
+<div class="row"><button class="btn" data-a="sv" data-id="${e.id}" data-rid="${r?.id||''}">${r?'Perbarui Tanggapan':'Kirim Tanggapan'}</button>${r?`<button class="btn ghost" data-a="dr" data-rid="${r.id}" data-id="${e.id}">Hapus Tanggapan</button>`:''}<button class="btn danger" data-a="ds" data-id="${e.id}">Hapus Kiriman</button></div></details>`}
+function dash(){
+  const A=$('#app'),a=S.all,T=['ikhtisar','kritik','saran','identitas','pengaturan'];
+  const tabs=`<div class="tabs">${T.map(t=>`<button class="${S.tab===t?'on':''}" data-a="tab" data-v="${t}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}<button data-a="out">Keluar</button></div>`;
+  let b='';
+  if(S.tab==='ikhtisar'){const k=a.filter(x=>x.type==='kritik').length,pend=a.filter(x=>['pending','reviewing'].includes(x.status)).length;
+    b=`<div class="grid2"><div class="stat"><b>${k}</b><small>Total kritik</small></div><div class="stat"><b>${a.length-k}</b><small>Total saran</small></div><div class="stat"><b>${pend}</b><small>Belum ditanggapi</small></div><div class="stat"><b>${a.length-pend}</b><small>Sudah ditanggapi</small></div></div>`}
+  else if(S.tab==='kritik'||S.tab==='saran'){const l=a.filter(x=>x.type===S.tab&&(!S.filter||x.status===S.filter));
+    b=`<label class="lbl">Filter status<select data-a="filter"><option value="">Semua</option>${Object.keys(ST).map(k=>sel(k,S.filter)).join('')}</select></label><div style="height:12px"></div>${l.length?l.map(adminCard).join(''):'<p class="empty">Tidak ada data.</p>'}`}
+  else if(S.tab==='identitas'){const p=S.adm;b=`<form class="card" id="idf"><h3>Identitas Admin</h3>
+<label>Nama admin<input name="display_name" value="${esc(p.display_name)}" maxlength="60"></label><label>Username<input name="username" value="${esc(p.username)}" maxlength="30"></label>
+<label>Jabatan<input name="title" value="${esc(p.title)}" maxlength="80"></label><label>Deskripsi<textarea name="bio" rows="3" maxlength="300">${esc(p.bio)}</textarea></label>
+<label>Foto profil<input type="file" name="foto" accept="image/*"></label><div class="btns"><button class="btn">Simpan Identitas</button></div></form>
+<form class="card" id="pwf"><h3>Ubah Kata Sandi</h3><label>Kata sandi baru (min. 8 karakter)<input name="pw" type="password" autocomplete="new-password" minlength="8"></label><div class="btns"><button class="btn">Ubah Kata Sandi</button></div></form>`}
+  else{const c=S.cfg;b=`<form class="card" id="cf"><h3>Pengaturan Website</h3><label>Nama website<input name="site_name" value="${esc(c.site_name)}" maxlength="60"></label>
+<label>Deskripsi<textarea name="description" rows="4" maxlength="400">${esc(c.description)}</textarea></label><label>Informasi footer<input name="footer" value="${esc(c.footer)}" maxlength="200"></label>
+<label class="chk"><input type="checkbox" name="show_criticisms" ${c.show_criticisms?'checked':''}> Tampilkan kritik ke publik</label><label class="chk"><input type="checkbox" name="show_suggestions" ${c.show_suggestions?'checked':''}> Tampilkan saran ke publik</label>
+<div class="btns"><button class="btn">Simpan Pengaturan</button></div></form>`}
+  A.innerHTML=`<section><h2>Dashboard</h2>${tabs}${b}</section>`;
+}
+async function refreshDash(){await Promise.all([loadAdmin(),loadPublic()]);dash()}
+const must=(r,m)=>{if(r.error){toast((m||'Gagal')+': '+r.error.message,false);return false}return true};
+
+document.addEventListener('input',e=>{if(e.target.matches('[maxlength]'))cnt(e.target)});
+document.addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,v=new FormData(f),btn=f.querySelector('button[type=submit],button:not([type])');
+  if(f.dataset.t){const t=f.dataset.t,name=(v.get('name')||'').trim(),title=(v.get('title')||'').trim();let bad=0;
+    f.querySelectorAll('[data-e]').forEach(x=>x.textContent='');
+    if(!name){f.querySelector('[data-e=name]').textContent='Nama wajib diisi.';bad=1}
+    if(title.length<5){f.querySelector('[data-e=title]').textContent='Isi minimal 5 karakter.';bad=1}
+    if(bad)return toast('Mohon lengkapi formulir.',false);
+    btn.disabled=true;
+    const {data,error}=await sb.rpc('submit_entry',{p_type:t,p_name:name,p_title:title,p_category:v.get('category'),p_details:(v.get('details')||'').trim(),p_contact:(v.get('contact')||'').trim(),p_anonymous:!!v.get('anon'),p_hp:v.get('hp')||''});
+    btn.disabled=false;
+    if(error)return toast(error.message,false);
+    f.reset();toast('Terkirim. Nomor identifikasi Anda: '+data.code+'. Simpan nomor ini.');await loadPublic();view();
+  }else if(f.id==='lf'){
+    const {data,error}=await sb.auth.signInWithPassword({email:v.get('email').trim(),password:v.get('pw')});
+    if(error)return $('#le').textContent='Email atau kata sandi tidak sesuai.';
+    const ok=await sb.rpc('is_admin');
+    if(!ok.data){await sb.auth.signOut();return $('#le').textContent='Akun ini tidak memiliki akses admin.'}
+    S.session=data.session;await refreshDash();
+  }else if(f.id==='idf'){
+    const o={display_name:v.get('display_name').trim(),username:v.get('username').trim(),title:v.get('title').trim(),bio:v.get('bio').trim()};
+    if(!o.display_name||!o.username)return toast('Nama dan username wajib diisi.',false);
+    const file=v.get('foto');
+    if(file&&file.size){if(file.size>2e6)return toast('Foto maksimal 2 MB.',false);const p='admin-'+Date.now();
+      const u=await sb.storage.from('avatars').upload(p,file,{contentType:file.type});if(!must(u,'Unggah foto gagal'))return;
+      o.avatar_url=sb.storage.from('avatars').getPublicUrl(p).
